@@ -61,7 +61,7 @@ variable "public_subnets_details" {
     {
         name = "hsit-stage-pub-az1-subnet1"
         vpc_id = "hsit-stage"
-        cidr_block = "10.1.0.0/16"
+        cidr_block = "10.0.1.0/24"
         map_public_ip_on_launch = true
         availability_zone = "ap-south-1a"
     }
@@ -84,7 +84,7 @@ variable "private_subnets_details" {
   default = [ 
     {
         name = "hsit-stage-priv-az1-subnet1"
-        cidr_block = "10.11.0.0/16"
+        cidr_block = "10.0.11.0/24"
         vpc_id = "hsit-stage"
         map_public_ip_on_launch = false
         availability_zone = "ap-south-1a"
@@ -108,7 +108,7 @@ variable "ds_subnets_details" {
   default = [ 
     {
         name = "hsit-stage-ds-az1-subnet1"
-        cidr_block = "10.21.0.0/16"
+        cidr_block = "10.0.21.0/24"
         vpc_id = "hsit-stage"
         map_public_ip_on_launch = false
         availability_zone = "ap-south-1a"

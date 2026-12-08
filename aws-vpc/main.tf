@@ -65,7 +65,7 @@ resource "aws_eip" "this" {
 resource "aws_nat_gateway" "this" {
     for_each                =   var.nat_gateway_enable ? { for k in var.nat_gateway_details : k.name => k } : {}
 
-    allocation_id           =   each.value.eip_allocation_id
+    allocation_id           =   aws_eip.this[each.value.eip_allocation_id].id
     subnet_id               =   aws_subnet.public_subnet[each.value.subnet_id].id
     tags                    =   merge({ "Name" = each.key }, var.tags)   
 }
